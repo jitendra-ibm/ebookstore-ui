@@ -7,6 +7,8 @@ async function enableMocking(): Promise<void> {
   // (handlers, fixtures, service worker) is removed from production bundles.
   if (import.meta.env.DEV && import.meta.env.VITE_ENABLE_MOCKS === 'true') {
     const { worker } = await import('@/mocks/browser');
+    const { persistMockStore } = await import('@/mocks/persist');
+    persistMockStore(); // keep wishlist, writers, orders and sign-in across a page reload
     await worker.start({ onUnhandledFrame: 'bypass' });
   }
 }
